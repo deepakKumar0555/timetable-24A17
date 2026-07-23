@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24A17 — Semester Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board: #12151b;
+    --board-raised: #191d25;
+    --slat: #20252f;
+    --slat-line: #2a303c;
+    --amber: #ffb347;
+    --teal: #37e6c4;
+    --violet: #b18cff;
+    --text: #eef1f6;
+    --text-dim: #8891a3;
+    --text-dimmer: #5b6270;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(255,179,71,0.06), transparent 60%),
+      var(--board);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+
+  .wrap{max-width:760px;margin:0 auto;}
+
+  /* header */
+  header{margin-bottom:28px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--text-dimmer);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:800;
+    font-size:clamp(28px,7vw,40px);
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  }
+  h1 .batch{
+    color:var(--amber);
+    text-shadow:0 0 18px rgba(255,179,71,0.35);
+  }
+  .sub{
+    color:var(--text-dim);
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  /* day selector — split flap tabs */
+  .daybar{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:6px;
+    margin:26px 0 22px;
+  }
+  .day-btn{
+    background:var(--slat);
+    border:1px solid var(--slat-line);
+    border-radius:6px;
+    color:var(--text-dim);
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.06em;
+    padding:12px 4px;
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .day-btn .n{
+    display:block;
+    font-size:9px;
+    font-weight:500;
+    color:var(--text-dimmer);
+    letter-spacing:.1em;
+    margin-top:2px;
+  }
+  .day-btn:hover{background:#242a36; color:var(--text);}
+  .day-btn:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+  .day-btn.active{
+    background:linear-gradient(180deg,#2a2116,#231b10);
+    border-color:rgba(255,179,71,0.5);
+    color:var(--amber);
+  }
+  .day-btn.active .n{color:rgba(255,179,71,0.6);}
+  .day-btn:active{transform:scale(.97);}
+
+  /* board */
+  .board-panel{
+    background:var(--board-raised);
+    border:1px solid var(--slat-line);
+    border-radius:10px;
+    padding:6px;
+  }
+  .board-head{
+    display:grid;
+    grid-template-columns:78px 1fr 74px;
+    padding:12px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    color:var(--text-dimmer);
+    text-transform:uppercase;
+    border-bottom:1px solid var(--slat-line);
+  }
+  .rows{ }
+  .row{
+    display:grid;
+    grid-template-columns:78px 1fr 74px;
+    align-items:center;
+    padding:14px;
+    border-bottom:1px solid var(--slat-line);
+    animation:flapIn .32s ease both;
+  }
+  .row:last-child{border-bottom:none;}
+  @keyframes flapIn{
+    from{opacity:0; transform:translateY(-6px) scaleY(.94); }
+    to{opacity:1; transform:translateY(0) scaleY(1);}
+  }
+  .time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:700;
+    color:var(--text);
+    line-height:1.3;
+  }
+  .time .end{display:block;font-size:10px;color:var(--text-dimmer);font-weight:500;}
+  .mid .subject{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:4px;}
+  .mid .meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.06em;
+    padding:3px 7px;
+    border-radius:4px;
+    display:inline-block;
+  }
+  .tag.LEC{background:rgba(255,179,71,0.14); color:var(--amber);}
+  .tag.LAB{background:rgba(55,230,196,0.14); color:var(--teal);}
+  .tag.TUT{background:rgba(177,140,255,0.16); color:var(--violet);}
+  .room{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    text-align:right;
+    color:var(--text-dim);
+  }
+  .room .lbl{display:block;font-size:9px;color:var(--text-dimmer);letter-spacing:.1em;}
+
+  .empty{
+    padding:40px 14px;
+    text-align:center;
+    color:var(--text-dimmer);
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+  }
+
+  /* legend */
+  .legend{
+    display:flex; gap:18px; flex-wrap:wrap;
+    margin:18px 4px 0;
+    font-size:11px; color:var(--text-dim);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:8px;height:8px;border-radius:2px;display:inline-block;}
+  .dot.LEC{background:var(--amber);}
+  .dot.LAB{background:var(--teal);}
+  .dot.TUT{background:var(--violet);}
+
+  /* notes */
+  .notes{
+    margin-top:26px;
+    padding:16px 18px;
+    background:var(--slat);
+    border:1px solid var(--slat-line);
+    border-radius:8px;
+    font-size:12.5px;
+    line-height:1.65;
+    color:var(--text-dim);
+  }
+  .notes b{color:var(--text);}
+  .notes ul{margin:8px 0 0;padding-left:18px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .row{animation:none;}
+  }
+
+  @media (max-width:480px){
+    .daybar{grid-template-columns:repeat(3,1fr);}
+    .board-head{grid-template-columns:60px 1fr 56px; font-size:9px;}
+    .row{grid-template-columns:60px 1fr 56px; padding:12px 10px;}
+    .time{font-size:12px;}
+    .mid .subject{font-size:13.5px;}
+    .room{font-size:11px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">JUL–DEC 2026 · ODD SEMESTER</div>
+    <h1>Batch <span class="batch">24A17</span></h1>
+    <div class="sub">B.Tech CSE, 5th Semester — weekly class board. Tap a day to see what's on.</div>
+  </header>
+
+  <nav class="daybar" id="daybar"></nav>
+
+  <section class="board-panel">
+    <div class="board-head">
+      <span>Time</span><span>Class</span><span style="text-align:right">Room</span>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <div class="legend">
+    <span><i class="dot LEC"></i> Lecture</span>
+    <span><i class="dot LAB"></i> Lab / Practical</span>
+    <span><i class="dot TUT"></i> Tutorial</span>
+  </div>
+
+  <div class="notes">
+    <b>How this was built:</b> compiled from the official Jul–Dec 2026 odd-sem timetable, filtered to sessions listing section <b>24A17</b>, matched against your registered subject/faculty list.
+    <ul>
+      <li><b>Summer Training-II</b> and <b>Physics of Functional Materials &amp; Devices</b> have no fixed weekly slot in the master sheet — likely self-paced/evaluation-only or scheduled separately.</li>
+      <li>Wed &amp; Fri <b>Data Mining and Data Warehousing</b> lecture times are inferred: the sheet's printed batch list for that slot omits 24A17, but the lab session for 24A17 shares the same faculty (Ekta Gandotra) — so this is the most likely lecture slot.</li>
+      <li>The Friday Competitive Programming-III lab entry is coded slightly differently in the source sheet (batch letter typo) — included since it's the only slot tagged to 24A17 for that course.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  MON: [
+    {s:"09:00", e:"09:55", type:"LEC", subj:"Computing for Data Science", tag:"PE-2", fac:"Saurabh Sharma", room:"CR08"},
+    {s:"10:00", e:"10:55", type:"LEC", subj:"Operating Systems", fac:"Suraj Kumar", room:"CR10"},
+    {s:"11:00", e:"12:55", type:"LAB", subj:"Competitive Programming-III", fac:"Priyadarshi", room:"CL1A"},
+    {s:"15:00", e:"16:55", type:"LAB", subj:"Data Mining & Data Warehousing", tag:"PE-1", fac:"Ekta Gandotra", room:"CL81"},
+  ],
+  TUE: [
+    {s:"09:00", e:"10:55", type:"LAB", subj:"Computer Networks", fac:"Nishant Sharma", room:"CL06"},
+    {s:"11:00", e:"11:55", type:"LEC", subj:"Computing for Data Science", tag:"PE-2", fac:"Saurabh Sharma", room:"CR08"},
+    {s:"12:00", e:"12:55", type:"LEC", subj:"Computer Networks", fac:"Nishant Sharma", room:"CR09"},
+    {s:"15:00", e:"15:55", type:"LEC", subj:"Operating Systems", fac:"Suraj Kumar", room:"CR09"},
+    {s:"16:00", e:"16:55", type:"TUT", subj:"Computer Networks", fac:"Nishant Sharma", room:"TR2"},
+  ],
+  WED: [
+    {s:"09:00", e:"09:55", type:"LEC", subj:"Indian Constitution & Traditional Knowledge", tag:"AUDIT", fac:"Neena Jindal", room:"CR10"},
+    {s:"11:00", e:"11:55", type:"LEC", subj:"Logical & Quantitative Techniques-I", fac:"Amit Srivastava", room:"CR09"},
+    {s:"14:00", e:"14:55", type:"LEC", subj:"Data Mining & Data Warehousing", tag:"PE-1 · inferred", fac:"Ekta Gandotra", room:"LT2"},
+    {s:"15:00", e:"16:55", type:"LAB", subj:"Full Stack Development", fac:"Ruchi Verma", room:"CL91"},
+  ],
+  THU: [
+    {s:"09:00", e:"09:55", type:"LEC", subj:"Operating Systems", fac:"Suraj Kumar", room:"CR09"},
+    {s:"10:00", e:"10:55", type:"LEC", subj:"Logical & Quantitative Techniques-I", fac:"Amit Srivastava", room:"CR10"},
+    {s:"14:00", e:"14:55", type:"LEC", subj:"Indian Constitution & Traditional Knowledge", tag:"AUDIT", fac:"Neena Jindal", room:"CR07"},
+  ],
+  FRI: [
+    {s:"12:00", e:"12:55", type:"LEC", subj:"Computer Networks", fac:"Nishant Sharma", room:"CR01"},
+    {s:"14:00", e:"14:55", type:"LEC", subj:"Computer Networks", fac:"Nishant Sharma", room:"CR02"},
+    {s:"15:00", e:"16:55", type:"LAB", subj:"Operating Systems", fac:"Suraj Kumar", room:"ALAB1"},
+    {s:"17:00", e:"17:55", type:"LEC", subj:"Data Mining & Data Warehousing", tag:"PE-1 · inferred", fac:"Ekta Gandotra", room:"CR02"},
+  ],
+  SAT: [
+    {s:"09:00", e:"10:55", type:"LAB", subj:"Computing for Data Science", tag:"PE-2", fac:"Saurabh Sharma", room:"ALAB2"},
+  ],
+};
+
+const DAY_LABELS = {MON:"Monday",TUE:"Tuesday",WED:"Wednesday",THU:"Thursday",FRI:"Friday",SAT:"Saturday"};
+const order = ["MON","TUE","WED","THU","FRI","SAT"];
+
+function to12(t){
+  let [h,m] = t.split(":").map(Number);
+  const ap = h>=12 ? "PM":"AM";
+  let hh = h%12; if(hh===0) hh=12;
+  return hh+":"+String(m).padStart(2,"0")+" "+ap;
+}
+
+function render(day){
+  const rows = document.getElementById("rows");
+  const list = DATA[day] || [];
+  if(list.length===0){
+    rows.innerHTML = `<div class="empty">No scheduled classes on ${DAY_LABELS[day]}.</div>`;
+    return;
+  }
+  rows.innerHTML = list.map((c,i)=>`
+    <div class="row" style="animation-delay:${i*0.03}s">
+      <div class="time">${to12(c.s)}<span class="end">${to12(c.e)}</span></div>
+      <div class="mid">
+        <div class="subject">${c.subj}</div>
+        <div class="meta">
+          <span class="tag ${c.type}">${c.type}${c.tag ? " · "+c.tag : ""}</span>
+          <span>${c.fac}</span>
+        </div>
+      </div>
+      <div class="room"><span class="lbl">Room</span>${c.room}</div>
+    </div>
+  `).join("");
+}
+
+function buildDaybar(){
+  const bar = document.getElementById("daybar");
+  bar.innerHTML = order.map(d=>`
+    <button class="day-btn" data-day="${d}">${d}<span class="n">${DAY_LABELS[d].slice(0,3)==="Sat"?"WKND":"CLASS"}</span></button>
+  `).join("");
+  bar.querySelectorAll(".day-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      bar.querySelectorAll(".day-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.day);
+    });
+  });
+}
+
+// pick today if it's Mon-Sat, else Monday
+function defaultDay(){
+  const idx = new Date().getDay(); // 0 Sun ... 6 Sat
+  const map = {1:"MON",2:"TUE",3:"WED",4:"THU",5:"FRI",6:"SAT"};
+  return map[idx] || "MON";
+}
+
+buildDaybar();
+const start = defaultDay();
+document.querySelector(`.day-btn[data-day="${start}"]`).classList.add("active");
+render(start);
+</script>
+</body>
+</html>
